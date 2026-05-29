@@ -1,49 +1,825 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Colmworth Golf Club concept site (coming soon)</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f4f4f2;
-      color: #2a2a2a;
-      text-align: center;
-      padding: 24px;
-    }
-    .holding {
-      max-width: 520px;
-    }
-    h1 {
-      font-size: 1.6rem;
-      margin: 0 0 12px;
-    }
-    p {
-      margin: 0;
-      line-height: 1.5;
-      color: #555;
-    }
-    .tag {
-      display: inline-block;
-      margin-bottom: 16px;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #888;
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Colmworth Golf Club | People and planet friendly golf, food, holidays and celebrations</title>
+<meta name="description" content="A relaxed, family-run, people and planet friendly golf club in Bedfordshire. 18-hole course, FootGolf, a fresh local cafe, holiday cottages and a lakeside events venue." />
+<link rel="icon" type="image/png" href="https://colmworthgolfclub.co.uk/wp-content/uploads/2022/09/Colmworth-MB-logo-1.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2F6B3A;
+    --green-deep: #2F6B3A;
+    --yellow: #E8A72D;
+    --cream: #F6F4EE;
+    --ink: #2B2B26;
+    --leaf: #8FB43F;
+    --white: #FFFFFF;
+
+    --max: 1180px;
+    --radius: 18px;
+    --shadow: 0 18px 40px -24px rgba(47, 107, 58, 0.5);
+    --shadow-soft: 0 10px 30px -20px rgba(43, 43, 38, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Mulish", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.12;
+    margin: 0 0 0.4em;
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+  p { margin: 0 0 1.1em; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  .skip {
+    position: absolute; left: -999px; top: 0;
+    background: var(--ink); color: var(--cream); padding: 10px 16px; z-index: 200;
+  }
+  .skip:focus { left: 8px; top: 8px; }
+
+  /* Concept banner */
+  .concept-banner {
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 12.5px;
+    text-align: center;
+    padding: 7px 16px;
+    letter-spacing: 0.01em;
+  }
+  .concept-banner strong { color: var(--yellow); }
+
+  /* Utility bar */
+  .utility {
+    background: var(--green-deep);
+    color: var(--cream);
+    font-size: 13px;
+  }
+  .utility .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding-top: 8px; padding-bottom: 8px;
+  }
+  .utility a { color: var(--cream); }
+  .utility .u-left { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .utility .u-social { display: flex; gap: 14px; }
+  .utility .u-social a { opacity: 0.85; }
+  .utility .u-social a:hover { opacity: 1; text-decoration: none; }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(246, 244, 238, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(43, 43, 38, 0.08);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; gap: 20px;
+    padding-top: 12px; padding-bottom: 12px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .logo img { height: 56px; width: auto; }
+  .logo-fallback {
+    display: none; align-items: center; justify-content: center;
+    height: 56px; padding: 0 14px; border: 2px dashed var(--green);
+    border-radius: 10px; color: var(--green); font-weight: 800; font-size: 13px;
+  }
+  nav.main { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+  nav.main button {
+    font-family: "Mulish", sans-serif;
+    font-weight: 700; font-size: 15px;
+    background: none; border: none; cursor: pointer;
+    color: var(--ink); padding: 8px 12px; border-radius: 999px;
+    transition: background 0.18s, color 0.18s;
+  }
+  nav.main button:hover { background: rgba(47, 107, 58, 0.1); }
+  nav.main button.active { background: var(--green); color: var(--cream); }
+
+  .btn {
+    display: inline-block; cursor: pointer;
+    font-family: "Mulish", sans-serif; font-weight: 800; font-size: 15px;
+    padding: 12px 22px; border-radius: 999px; border: none;
+    background: var(--yellow); color: var(--ink);
+    transition: transform 0.15s, box-shadow 0.18s, background 0.18s;
+    box-shadow: var(--shadow-soft);
+  }
+  .btn:hover { transform: translateY(-2px); text-decoration: none; box-shadow: 0 14px 28px -16px rgba(232, 167, 45, 0.8); }
+  .btn.ghost {
+    background: transparent; color: var(--green); border: 2px solid var(--green); box-shadow: none;
+    padding: 10px 20px;
+  }
+  .btn.ghost:hover { background: var(--green); color: var(--cream); }
+  .btn.on-green { background: var(--yellow); color: var(--ink); }
+  .btn.on-green.ghost { background: transparent; color: var(--cream); border-color: var(--cream); }
+  .btn.on-green.ghost:hover { background: var(--cream); color: var(--green); }
+
+  .header-cta { display: flex; gap: 10px; align-items: center; }
+
+  /* Pages */
+  .page { display: none; animation: fade 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  section { padding: 72px 0; }
+  section.tight { padding: 52px 0; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.18em; font-size: 12.5px;
+    font-weight: 800; color: var(--green); margin-bottom: 10px;
+  }
+  .lead { font-size: 1.15rem; max-width: 60ch; }
+
+  /* Hero */
+  .hero {
+    position: relative; color: var(--cream);
+    min-height: 78vh; display: flex; align-items: flex-end;
+    background:
+      linear-gradient(180deg, rgba(47,107,58,0.18) 0%, rgba(47,107,58,0.82) 100%),
+      url('https://colmworthgolfclub.co.uk/wp-content/uploads/2023/03/Cottages.jpg') center/cover;
+  }
+  .hero .wrap { padding-top: 90px; padding-bottom: 64px; }
+  .hero h1 { color: var(--cream); max-width: 16ch; }
+  .hero .tagline { font-size: 1.3rem; max-width: 40ch; margin-bottom: 26px; color: #F6F4EE; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .badge {
+    position: absolute; top: 24px; right: 24px;
+    background: rgba(246,244,238,0.95); color: var(--green-deep);
+    border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero .badge span { color: var(--yellow); }
+
+  /* Feature grid */
+  .grid { display: grid; gap: 26px; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .grid.four { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--white); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .card .card-img { height: 210px; background: var(--leaf); }
+  .card .card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .card .card-body { padding: 24px 24px 28px; flex: 1; display: flex; flex-direction: column; }
+  .card .card-body p { color: rgba(43,43,38,0.72); }
+  .card .card-body .btn { margin-top: auto; align-self: flex-start; }
+
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .split img { border-radius: var(--radius); box-shadow: var(--shadow); height: 100%; object-fit: cover; }
+  .split.reverse > div:first-child { order: 2; }
+
+  .band {
+    background: var(--green); color: var(--cream);
+  }
+  .band h2, .band h3 { color: var(--cream); }
+  .band .eyebrow { color: var(--yellow); }
+  .band a { color: var(--yellow); }
+
+  .band-leaf { background: var(--leaf); color: var(--ink); }
+  .band-leaf .eyebrow { color: var(--green-deep); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .stat .num { font-family: "Fraunces", serif; font-size: 2.6rem; color: var(--yellow); line-height: 1; }
+  .band .stat .num { color: var(--yellow); }
+  .stat .lbl { font-size: 14px; font-weight: 700; margin-top: 6px; }
+
+  /* Membership pricing */
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .price {
+    background: var(--white); border-radius: var(--radius); padding: 26px 24px;
+    box-shadow: var(--shadow-soft); border: 1px solid rgba(47,107,58,0.12);
+    display: flex; flex-direction: column;
+  }
+  .price.feature { border: 2px solid var(--green); }
+  .price .ptier { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; color: var(--green); }
+  .price .pamt { font-family: "Fraunces", serif; font-size: 2.3rem; margin: 6px 0 2px; }
+  .price .pmeta { font-size: 13.5px; color: rgba(43,43,38,0.6); margin-bottom: 14px; }
+  .price .pdesc { font-size: 14.5px; color: rgba(43,43,38,0.72); flex: 1; }
+  .price .btn { margin-top: 18px; align-self: flex-start; }
+
+  .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
+  .benefit { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+  .benefit .tick {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--leaf); color: var(--green-deep); display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 14px; margin-top: 2px;
+  }
+  .band .benefit .tick { background: var(--yellow); color: var(--green-deep); }
+
+  /* Quote */
+  .quote {
+    max-width: 46ch; margin: 0 auto; text-align: center;
+    font-family: "Fraunces", serif; font-size: 1.5rem; font-style: italic; line-height: 1.4;
+  }
+  .quote .by { display: block; font-family: "Mulish", sans-serif; font-style: normal; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 18px; color: var(--yellow); }
+
+  /* Pills / chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
+  .chip {
+    background: rgba(47,107,58,0.1); color: var(--green-deep);
+    padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  }
+
+  /* News */
+  .news-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); }
+  .news-card .card-img { height: 170px; }
+  .news-card .card-body { padding: 18px 20px 22px; }
+  .news-card .date { font-size: 12.5px; font-weight: 800; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.08em; }
+  .news-card h3 { font-size: 1.2rem; margin-top: 6px; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+  .contact-item { margin-bottom: 20px; }
+  .contact-item .clbl { font-weight: 800; color: var(--green); font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-item a, .contact-item p { font-size: 1.05rem; margin: 2px 0 0; }
+  .map-embed { border: 0; width: 100%; height: 360px; border-radius: var(--radius); box-shadow: var(--shadow); }
+
+  /* FAQ */
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid rgba(43,43,38,0.14); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    font-family: "Fraunces", serif; font-size: 1.2rem; color: var(--ink);
+    padding: 20px 40px 20px 0; position: relative;
+  }
+  .faq-q::after { content: "+"; position: absolute; right: 6px; top: 18px; font-size: 1.6rem; color: var(--green); }
+  .faq-item.open .faq-q::after { content: "\2013"; }
+  .faq-a { display: none; padding: 0 0 22px; color: rgba(43,43,38,0.72); }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Footer */
+  footer.site {
+    background: var(--green-deep); color: rgba(246,244,238,0.82); padding: 56px 0 28px; font-size: 14.5px;
+  }
+  footer.site h4 { color: var(--cream); font-family: "Mulish", sans-serif; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+  footer.site a { color: rgba(246,244,238,0.82); }
+  footer.site a:hover { color: var(--yellow); }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 36px; }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; }
+  .footer-grid li { margin-bottom: 9px; }
+  .footer-logo { height: 40px; margin-bottom: 16px; }
+  .footer-bottom {
+    margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(246,244,238,0.2);
+    display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 13px; color: rgba(246,244,238,0.65);
+  }
+  .footer-disclaimer { background: var(--ink); color: var(--cream); font-size: 12.5px; text-align: center; padding: 10px 16px; }
+  .footer-disclaimer strong { color: var(--yellow); }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    nav.main { gap: 0; }
+    nav.main button { padding: 8px 9px; font-size: 14px; }
+  }
+  @media (max-width: 980px) {
+    .header-cta .btn.ghost { display: none; }
+    .grid.four, .stats { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    header.site .wrap { flex-wrap: wrap; }
+    nav.main { order: 3; width: 100%; margin-left: 0; justify-content: flex-start; overflow-x: auto; }
+    .split, .contact-grid { grid-template-columns: 1fr; gap: 26px; }
+    .split.reverse > div:first-child { order: 0; }
+    .grid.three, .grid.two, .price-grid, .benefits { grid-template-columns: 1fr; }
+    .hero { min-height: 70vh; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    section { padding: 52px 0; }
+    .utility .u-left { gap: 12px; }
+    .grid.four, .stats { grid-template-columns: 1fr 1fr; }
+    .hero .badge { position: static; display: inline-flex; margin-bottom: 16px; }
+    .hero { align-items: center; }
+  }
+</style>
 </head>
 <body>
-  <main class="holding">
-    <span class="tag">Concept site, placeholder</span>
-    <h1>Colmworth Golf Club concept site</h1>
-    <p>This is a temporary holding page so hosting can be set up. The full concept site will replace it once the build begins.</p>
-  </main>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="concept-banner">
+  <strong>Concept site</strong> &middot; Not affiliated with Colmworth Golf Club. Built as a portfolio piece from public information.
+</div>
+
+<div class="utility">
+  <div class="wrap">
+    <div class="u-left">
+      <a href="tel:+4401234378181">01234 378181</a>
+      <a href="mailto:info@colmworthgolfclub.co.uk">info@colmworthgolfclub.co.uk</a>
+      <a href="https://colmworthmembers.wordpress.com" target="_blank" rel="noopener">Members login</a>
+    </div>
+    <div class="u-social">
+      <a href="https://www.facebook.com/Colmworthgolf/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.instagram.com/colmworth/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/colmworth-golf-club-holiday-cottages/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#" onclick="go('home');return false;" aria-label="Colmworth Golf Club home">
+      <img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2022/09/Colmworth-MB-logo-1.png" alt="Colmworth Golf Club logo"
+           onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';" />
+      <span class="logo-fallback" id="logoFallback">REAL LOGO HERE</span>
+    </a>
+    <nav class="main" aria-label="Primary">
+      <button data-page="home" class="active" onclick="go('home')">Home</button>
+      <button data-page="course" onclick="go('course')">The Course</button>
+      <button data-page="membership" onclick="go('membership')">Membership</button>
+      <button data-page="cafe" onclick="go('cafe')">Caf&eacute;</button>
+      <button data-page="cottages" onclick="go('cottages')">Cottages</button>
+      <button data-page="celebrate" onclick="go('celebrate')">Celebrate</button>
+      <button data-page="contact" onclick="go('contact')">Contact</button>
+    </nav>
+    <div class="header-cta">
+      <a class="btn ghost" href="#" onclick="go('membership');return false;">Join</a>
+      <a class="btn" href="https://www.chronogolf.com/club/colmworth-golf-club" target="_blank" rel="noopener">Book a tee time</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="badge">Double award winning <span>&#9733;</span></div>
+        <!-- PROTECTED -->
+        <h1>Welcome to Colmworth</h1>
+        <p class="tagline">The people and planet friendly place to enjoy relaxed golf, great food, celebrate or holiday.</p>
+        <!-- /PROTECTED -->
+        <div class="hero-cta">
+          <a class="btn" href="https://www.chronogolf.com/club/colmworth-golf-club" target="_blank" rel="noopener">Book 18-hole golf</a>
+          <a class="btn ghost on-green" href="#" onclick="go('membership');return false;">See membership</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <div class="eyebrow">A different kind of club</div>
+            <h2>Golf the way it should feel</h2>
+            <p>We think a golf club should be somewhere you can be yourself and feel at home, not somewhere you are judged for what you have rather than who you are. Family-run and now into its third generation, Colmworth is relaxed, welcoming and proudly inclusive.</p>
+            <p>Opened in 1991 and designed by John Glasgow, our peaceful rural course sits among lakes and big Bedfordshire skies, with plenty more to enjoy once you have walked off the 18th.</p>
+            <div class="chips">
+              <span class="chip">18-hole course</span>
+              <span class="chip">FootGolf &amp; Par 3</span>
+              <span class="chip">Driving range</span>
+              <span class="chip">Dog friendly cafe</span>
+              <span class="chip">Holiday cottages</span>
+              <span class="chip">Lakeside venue</span>
+            </div>
+          </div>
+          <div>
+            <img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/07/Celebration_jetty.jpg" alt="The lakeside jetty at Colmworth with a couple beside the water" style="border-radius:var(--radius);box-shadow:var(--shadow);width:100%;height:420px;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band tight">
+      <div class="wrap">
+        <div class="stats">
+          <div class="stat"><div class="num">1991</div><div class="lbl">Course opened</div></div>
+          <div class="stat"><div class="num">Par 72</div><div class="lbl">6,446 yards</div></div>
+          <div class="stat"><div class="num">3rd</div><div class="lbl">Generation, family run</div></div>
+          <div class="stat"><div class="num">4</div><div class="lbl">Holiday cottages</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">Explore Colmworth</div>
+        <h2>One place, plenty to do</h2>
+        <p class="lead">Come for a round, stay for the homemade cake, or book the whole place out for the day. Here is what is waiting for you.</p>
+        <div class="grid three" style="margin-top:34px;">
+          <div class="card">
+            <div class="card-img"><img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/03/Footgolf_intro.jpg" alt="A parent and child laughing while playing FootGolf at Colmworth" /></div>
+            <div class="card-body">
+              <h3>Golf &amp; FootGolf</h3>
+              <p>An 18-hole Par 72 with a signature island-style 12th, plus a Par 3 that doubles as Pitch &amp; Putt and FootGolf. Great for serious rounds and family squeals of laughter alike.</p>
+              <button class="btn" onclick="go('course')">Explore the course</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/03/poached-eggs.jpg" alt="Poached eggs and bacon on toast served at the Colmworth cafe" /></div>
+            <div class="card-body">
+              <h3>The Caf&eacute;</h3>
+              <p>Fresh food made in house using local British produce, from a hearty breakfast to outstanding homemade cakes. Everyone is welcome, four-legged friends included.</p>
+              <button class="btn" onclick="go('cafe')">See the cafe</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-img"><img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/03/Cottages.jpg" alt="The self-catering holiday cottages at Colmworth overlooking the lakes" /></div>
+            <div class="card-body">
+              <h3>Cottages &amp; breaks</h3>
+              <p>Four self-catering cottages in tranquil surroundings overlooking the lakes by the 12th green, with rural walks from the doorstep and free afternoon golf for residents.</p>
+              <button class="btn" onclick="go('cottages')">Plan a stay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-leaf tight">
+      <div class="wrap">
+        <p class="quote">A golf club should be a place where you can be yourself and feel at home rather than judged. Colmworth is one of those rare clubs.
+          <span class="by">A Colmworth member</span>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="eyebrow">From around the club</div>
+        <h2>Latest news</h2>
+        <div class="grid three" style="margin-top:30px;">
+          <article class="news-card">
+            <div class="card-img"><img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2026/05/solar-3.jpg" alt="Solar panels installed at Colmworth Golf Club" /></div>
+            <div class="card-body">
+              <div class="date">May 2026</div>
+              <h3>Sustainability is more than solar</h3>
+              <p>A look at the many small ways the club is working to be kinder to the planet, on and off the course.</p>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="card-img" style="background:var(--green);"></div>
+            <div class="card-body">
+              <div class="date">May 2026</div>
+              <h3>Charity Curveball Scramble</h3>
+              <p>Our popular charity scramble returns. Gather a team, play for a good cause and enjoy the day.</p>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="card-img" style="background:var(--leaf);"></div>
+            <div class="card-body">
+              <div class="date">April 2026</div>
+              <h3>Spring Fair &amp; Makers Market</h3>
+              <p>A lakeside day of local makers, food and family fun. Everyone welcome, dogs too.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COURSE -->
+  <div class="page" id="page-course">
+    <section class="band tight">
+      <div class="wrap">
+        <div class="eyebrow">The course</div>
+        <h2>Relaxed golf in a peaceful, rural setting</h2>
+        <p class="lead" style="color:#F6F4EE;">Opened in 1991 and designed by John Glasgow, our 18-hole Par 72 has built a fine reputation for staying in excellent condition all year round, never on winter greens, with grass tees kept through the seasons.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>The 18-hole course</h2>
+            <p>The course winds through a peaceful, rural landscape with a mix of raised tees offering stunning views and some challenging water hazards across four holes. The signature 12th plays to an almost island green, overlooked by our cottages and the outdoor seating across the lake.</p>
+            <p>Proudly inclusive and forward thinking, we welcome all golfers to play from the red and yellow tees, with the whites reserved for competitions.</p>
+            <a class="btn" href="https://www.chronogolf.com/club/colmworth-golf-club" target="_blank" rel="noopener">Book a tee time</a>
+          </div>
+          <div>
+            <img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/07/Celebration_jetty.jpg" alt="View across the lake towards the Colmworth course and jetty" style="width:100%;height:380px;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight">
+      <div class="wrap">
+        <div class="grid three">
+          <div class="card"><div class="card-body">
+            <h3>Par 3, Pitch &amp; Putt &amp; FootGolf</h3>
+            <p>Our short course doubles up as Pitch &amp; Putt and a 9-hole FootGolf course running in parallel. Play one round of each on a single day ticket, or just enjoy a relaxed family afternoon.</p>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <h3>Driving range</h3>
+            <p>A 6-bay covered and floodlit driving range, ideal for warming up before a round or working on your swing whatever the weather.</p>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <h3>Lessons with our PGA pro</h3>
+            <p>Whether you have never picked up a club or want to sharpen your game, our PGA professional offers friendly, patient lessons for all ages and abilities.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-leaf tight">
+      <div class="wrap" style="text-align:center;">
+        <h2>New to golf? You are exactly who we built this for.</h2>
+        <p class="lead" style="margin:0 auto 22px;">Trial a membership before you commit, with a free lesson included, and find your feet at a pace that suits you.</p>
+        <button class="btn" onclick="go('membership')">See membership options</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MEMBERSHIP -->
+  <div class="page" id="page-membership">
+    <section class="tight">
+      <div class="wrap">
+        <div class="eyebrow">Membership</div>
+        <h2>Find the membership that fits your golf</h2>
+        <p class="lead">A variety of memberships and flexible packages, whatever your age and however often you play. Take a look below, or get in touch and we will help you choose what suits you best.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="wrap">
+        <div class="price-grid">
+          <div class="price">
+            <div class="ptier">5 Day</div>
+            <div class="pamt">&pound;915</div>
+            <div class="pmeta">plus &pound;30 affiliation fee</div>
+            <div class="pdesc">Unlimited weekday golf, all year round.</div>
+            <a class="btn" href="https://colmworth.typeform.com/to/uWORHt" target="_blank" rel="noopener">Sign up</a>
+          </div>
+          <div class="price feature">
+            <div class="ptier">7 Day</div>
+            <div class="pamt">&pound;1,065</div>
+            <div class="pmeta">plus &pound;30 affiliation fee</div>
+            <div class="pdesc">Unlimited golf, seven days a week. Our most popular full membership.</div>
+            <a class="btn" href="https://colmworth.typeform.com/to/uWORHt" target="_blank" rel="noopener">Sign up</a>
+          </div>
+          <div class="price">
+            <div class="ptier">Weekend</div>
+            <div class="pamt">&pound;935</div>
+            <div class="pmeta">plus &pound;30 affiliation fee</div>
+            <div class="pdesc">Unlimited weekend golf for those who play on their days off.</div>
+            <a class="btn" href="https://colmworth.typeform.com/to/uWORHt" target="_blank" rel="noopener">Sign up</a>
+          </div>
+          <div class="price">
+            <div class="ptier">Afternoon</div>
+            <div class="pamt">&pound;825</div>
+            <div class="pmeta">plus &pound;30 affiliation fee</div>
+            <div class="pdesc">Unlimited golf after 12pm, seven days a week.</div>
+            <a class="btn" href="https://colmworth.typeform.com/to/uWORHt" target="_blank" rel="noopener">Sign up</a>
+          </div>
+          <div class="price">
+            <div class="ptier">Over pension age</div>
+            <div class="pamt">from &pound;799</div>
+            <div class="pmeta">5 Day &pound;799 &middot; 7 Day &pound;945</div>
+            <div class="pdesc">Reduced rates for anyone over the current UK pension age.</div>
+            <a class="btn" href="https://colmworth.typeform.com/to/uWORHt" target="_blank" rel="noopener">Sign up</a>
+          </div>
+          <div class="price">
+            <div class="ptier">Junior &amp; young adult</div>
+            <div class="pamt">from &pound;90</div>
+            <div class="pmeta">Under 13 &pound;90 up to 22-25 yrs &pound;720</div>
+            <div class="pdesc">Unlimited golf seven days a week, with age-banded rates to keep golf affordable as juniors grow.</div>
+            <a class="btn" href="https://colmworth.typeform.com/to/uWORHt" target="_blank" rel="noopener">Sign up</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="eyebrow">Member perks</div>
+        <h2>Membership benefits include</h2>
+        <div class="benefits" style="margin-top:26px;">
+          <div class="benefit"><span class="tick">&#10003;</span><span>Loyalty scheme: earn up to 2 months free golf each renewal year</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>An official handicap and club competitions</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>30-day advance booking</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>Reciprocal golf at Tilsworth golf course</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>Free fishing</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>Reduced guest fees for up to 3 at a time</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>Reduced buggy hire</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>10% off food and soft drinks in the cafe</span></div>
+          <div class="benefit"><span class="tick">&#10003;</span><span>10% off cottage rentals and room hire</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight">
+      <div class="wrap">
+        <div class="eyebrow">No strings</div>
+        <h2>Flexible golf, no annual commitment</h2>
+        <div class="grid three" style="margin-top:26px;">
+          <div class="price"><div class="ptier">Monthly pass</div><div class="pamt">&pound;165</div><div class="pmeta">1 month</div><div class="pdesc">Unlimited golf seven days a week for 30 days, managed by you.</div></div>
+          <div class="price"><div class="ptier">7 day bundle</div><div class="pamt">&pound;400</div><div class="pmeta">12 rounds, 3 month expiry</div><div class="pdesc">Weekday or weekend rounds, use them yourself or share with friends.</div></div>
+          <div class="price"><div class="ptier">Par 3 pass</div><div class="pamt">from &pound;75</div><div class="pmeta">3, 6 or 12 months</div><div class="pdesc">Unlimited golf and FootGolf on our Pitch &amp; Putt course.</div></div>
+        </div>
+        <p style="margin-top:22px;"><a href="https://colmworthgolfclub.co.uk/membership/" target="_blank" rel="noopener">See all packages and flexible options on the real site</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- CAFE -->
+  <div class="page" id="page-cafe">
+    <section class="tight">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <div class="eyebrow">The Caf&eacute;</div>
+            <h2>Fresh, local, and made in house</h2>
+            <p>All of our food is made fresh in house, and we are passionate about using local British produce and suppliers wherever we can. It is just the thing for a hearty breakfast, a relaxed lunch, a post-round snack, or one of our outstanding homemade cakes.</p>
+            <p>Everyone is welcome to enjoy the cafe, including four-legged friends. We are not just people and planet friendly, we are dog friendly too.</p>
+            <a class="btn" href="https://colmworthgolfclub.co.uk/cafe/" target="_blank" rel="noopener">See the cafe</a>
+          </div>
+          <div>
+            <img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/03/poached-eggs.jpg" alt="Poached eggs and bacon on toast at the Colmworth cafe" style="width:100%;height:380px;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band-leaf tight">
+      <div class="wrap">
+        <div class="grid three">
+          <div><h3>Breakfast</h3><p>A proper hearty start to the day, whether you are heading out for a round or just stopping by.</p></div>
+          <div><h3>Lunch &amp; snacks</h3><p>Fresh, simple plates and post-round bites made with produce from local suppliers.</p></div>
+          <div><h3>Homemade cakes</h3><p>The reason plenty of people visit in the first place. Best enjoyed with a view of the lakes.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COTTAGES -->
+  <div class="page" id="page-cottages">
+    <section class="tight">
+      <div class="wrap">
+        <div class="eyebrow">Cottages &amp; golf breaks</div>
+        <h2>Stay a while in the Bedfordshire countryside</h2>
+        <p class="lead">Our beautiful self-catering cottages sit in tranquil rural surroundings, overlooking the lakes that wrap around the 12th green. With great walks mapped from the doorstep and free afternoon golf for residents, they are ideal for dog friendly holidays and golfing breaks.</p>
+      </div>
+    </section>
+    <section style="padding-top:0;">
+      <div class="wrap">
+        <img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/03/Cottages.jpg" alt="The Colmworth self-catering cottages beside the lakes" style="width:100%;height:380px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);" />
+        <div class="grid four" style="margin-top:34px;">
+          <div class="card"><div class="card-body"><h3>Clive's Cottage</h3><p>A welcoming self-catering base for golf breaks and country escapes.</p></div></div>
+          <div class="card"><div class="card-body"><h3>Digby's Den</h3><p>Cosy and comfortable, with lakeside walks right from the door.</p></div></div>
+          <div class="card"><div class="card-body"><h3>Lily's Pad</h3><p>Peaceful rural surroundings, perfect for unwinding after a round.</p></div></div>
+          <div class="card"><div class="card-body"><h3>Ollie's Lodge</h3><p>Dog friendly and relaxed, with free afternoon golf for residents.</p></div></div>
+        </div>
+        <div style="margin-top:28px;"><a class="btn" href="https://colmworthgolfclub.co.uk/cottages-4/" target="_blank" rel="noopener">Check availability</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CELEBRATE -->
+  <div class="page" id="page-celebrate">
+    <section class="band tight">
+      <div class="wrap">
+        <div class="eyebrow">Celebrate</div>
+        <h2>A lakeside venue for your one-of-a-kind day</h2>
+        <p class="lead" style="color:#F6F4EE;">From weddings on the jetty to christenings, birthdays, afternoon teas and wakes, our caring team will look after you and your guests from start to finish.</p>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>The Jetty</h2>
+            <p>A blank canvas wedding venue in the peaceful Bedfordshire countryside. This unique lakeside setting lets your imagination run wild: say "I do" beside the water and dance barefoot beneath the stars.</p>
+            <a class="btn" href="https://colmworthgolfclub.co.uk/weddings-and-jetty/" target="_blank" rel="noopener">Plan a wedding</a>
+          </div>
+          <div>
+            <img src="https://colmworthgolfclub.co.uk/wp-content/uploads/2023/07/Celebration_jetty.jpg" alt="A couple beside the Colmworth jetty at the lakeside wedding venue" style="width:100%;height:360px;object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tight" style="padding-top:0;">
+      <div class="wrap">
+        <div class="grid three">
+          <div class="card"><div class="card-body"><h3>Reception rooms</h3><p>Three unique, homely function rooms for hire, catered or not, for any kind of gathering.</p></div></div>
+          <div class="card"><div class="card-body"><h3>Parties &amp; occasions</h3><p>From enchanted afternoon teas to birthdays and christenings, celebrate the moments that matter.</p></div></div>
+          <div class="card"><div class="card-body"><h3>Work &amp; events</h3><p>Away days, meetings and team get-togethers in a calm, rural setting away from the office.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="page-contact">
+    <section class="tight">
+      <div class="wrap">
+        <div class="eyebrow">Contact</div>
+        <h2>Come and find us</h2>
+        <div class="contact-grid" style="margin-top:24px;">
+          <div>
+            <div class="contact-item"><div class="clbl">Phone</div><a href="tel:+4401234378181">01234 378181</a></div>
+            <div class="contact-item"><div class="clbl">Email</div><a href="mailto:info@colmworthgolfclub.co.uk">info@colmworthgolfclub.co.uk</a></div>
+            <div class="contact-item"><div class="clbl">Address</div><p>Colmworth Golf Club, New Road, Colmworth, Bedfordshire, MK44 2AP</p></div>
+            <div class="contact-item"><div class="clbl">Sat nav</div><p>Please use postcode MK44 2AP</p></div>
+            <div style="margin-top:18px;"><a class="btn" href="https://www.chronogolf.com/club/colmworth-golf-club" target="_blank" rel="noopener">Book a tee time</a></div>
+          </div>
+          <div>
+            <iframe class="map-embed" title="Map showing Colmworth Golf Club location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d19599.395335615824!2d-0.2260992!3d52.117504!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4877b8054860ab63%3A0x15350645c5a15bad!2sColmworth%20Golf%20Club%20and%20Venue%20Hire!5e0!3m2!1sen!2suk!4v1706020969383!5m2!1sen!2suk"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tight" style="padding-top:0;">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <div class="faq" style="margin-top:18px;">
+          <div class="faq-item"><button class="faq-q">Do I need to be a member to play?</button><div class="faq-a">Not at all. Visitors are very welcome. You can book an 18-hole round or a Par 3 / FootGolf session online any day of the week.</div></div>
+          <div class="faq-item"><button class="faq-q">Are dogs welcome?</button><div class="faq-a">Yes. We are a dog friendly cafe and there are great rural walks around the course and cottages, so four-legged friends are part of the family here.</div></div>
+          <div class="faq-item"><button class="faq-q">Can I try before committing to membership?</button><div class="faq-a">Yes. We like you to trial a membership before paying for a full year, and a trial usually includes a free lesson with our PGA pro. Get in touch and we will help you choose.</div></div>
+          <div class="faq-item"><button class="faq-q">Can I hire the venue for an event?</button><div class="faq-a">Absolutely. From lakeside weddings on the Jetty to three function rooms for parties, celebrations and work events, our team will look after every detail.</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="https://colmworthgolfclub.co.uk/wp-content/uploads/2022/09/Colmworth-logo_Bottom-1-e1664442966856.png" alt="Colmworth Golf Club logo"
+          onerror="this.style.display='none';" />
+        <p>The people and planet friendly place to enjoy relaxed golf, great food, celebrate or holiday.</p>
+        <p>New Road, Colmworth, Bedfordshire, MK44 2AP</p>
+      </div>
+      <div>
+        <h4>Golf</h4>
+        <ul>
+          <li><a href="#" onclick="go('course');return false;">The course</a></li>
+          <li><a href="#" onclick="go('course');return false;">Driving range</a></li>
+          <li><a href="#" onclick="go('course');return false;">Par 3 &amp; FootGolf</a></li>
+          <li><a href="#" onclick="go('membership');return false;">Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#" onclick="go('cafe');return false;">Caf&eacute;</a></li>
+          <li><a href="#" onclick="go('cottages');return false;">Cottages</a></li>
+          <li><a href="#" onclick="go('celebrate');return false;">Celebrate</a></li>
+          <li><a href="#" onclick="go('contact');return false;">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="tel:+4401234378181">01234 378181</a></li>
+          <li><a href="mailto:info@colmworthgolfclub.co.uk">info@colmworthgolfclub.co.uk</a></li>
+          <li><a href="https://www.facebook.com/Colmworthgolf/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/colmworth/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Concept site built as a portfolio piece. The real club is at <a href="https://colmworthgolfclub.co.uk" target="_blank" rel="noopener">colmworthgolfclub.co.uk</a>.</span>
+      <span>Design concept, not the official Colmworth Golf Club website.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-disclaimer">
+  <strong>Concept site</strong> &middot; Not affiliated with Colmworth Golf Club. Built as a portfolio piece from publicly available information.
+</div>
+
+<script>
+  function go(page) {
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+    var target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('nav.main button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-page') === page);
+    });
+    var main = document.getElementById('main');
+    if (main) { main.focus({preventScroll:true}); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // FAQ accordions
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      q.parentElement.classList.toggle('open');
+    });
+  });
+</script>
 </body>
 </html>
